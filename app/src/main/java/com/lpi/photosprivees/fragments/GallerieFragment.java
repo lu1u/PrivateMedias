@@ -25,6 +25,7 @@ import android.widget.TextView;
 import com.lpi.photosprivees.R;
 import com.lpi.photosprivees.activities.DialogAPropos;
 import com.lpi.photosprivees.activities.SaisieMotDePasseActivity;
+import com.lpi.photosprivees.externalstorage.ExternalStorage;
 import com.lpi.photosprivees.media.ListeItem;
 import com.lpi.photosprivees.media.ListeMedias;
 import com.lpi.photosprivees.media.Media;
@@ -33,6 +34,7 @@ import com.lpi.photosprivees.media.MediaPublique;
 import com.lpi.photosprivees.media.MediasRecyclerViewAdapter;
 import com.lpi.photosprivees.media.PublicPrive;
 import com.lpi.photosprivees.options.OptionsAffichage;
+import com.lpi.photosprivees.securite.EncryptionManager;
 import com.lpi.photosprivees.utils.Preferences;
 
 public class GallerieFragment extends MesFragments

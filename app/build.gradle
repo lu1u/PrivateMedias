@@ -1,19 +1,23 @@
 plugins {
     id 'com.android.application'
 }
+def apikeyPropertiesFile = rootProject.file("apikey.properties")
+def apikeyProperties = new Properties()
+apikeyProperties.load(new FileInputStream(apikeyPropertiesFile))
 
 android {
     namespace 'com.lpi.photosprivees'
-    compileSdk 32
+    compileSdk 33
 
     defaultConfig {
         applicationId "com.lpi.photosprivees"
-        minSdk 29
-        targetSdk 32
+        minSdk 30
+        targetSdk 33
         versionCode 1
         versionName "1.0"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        buildConfigField("String", "CLEF", apikeyProperties['CLEF'])
     }
 
     buildTypes {

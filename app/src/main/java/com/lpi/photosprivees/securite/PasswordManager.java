@@ -26,7 +26,10 @@ public class PasswordManager
 	@NonNull
 	private static final String STOCKAGE = PasswordManager.class.getName();
 	private static final String STOCKAGE_PASSWORD = "value";
-	public static final int LONGUEUR_MIN = BuildConfig.DEBUG ? 0 : 2;
+	public static final int LONGUEUR_MIN = BuildConfig.DEBUG ? 1 : 2;
+	private boolean _passwdOk= BuildConfig.DEBUG;
+	private String _motDePasseEnregistre;
+	private static PasswordManager INSTANCE = null;
 
 	/***
 	 * Retourne TRUE si un mot de passe est correctement configure
@@ -46,9 +49,6 @@ public class PasswordManager
 		void onCancel();
 	}
 
-	private boolean _passwdOk;
-	private String _motDePasseEnregistre;
-	private static PasswordManager INSTANCE = null;
 
 	/***
 	 * Obtenir l'instance (unique) de Preferences

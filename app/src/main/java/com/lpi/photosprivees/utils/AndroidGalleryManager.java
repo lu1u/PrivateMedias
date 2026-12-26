@@ -11,7 +11,6 @@ import android.util.Log;
 
 import androidx.annotation.NonNull;
 
-import com.lpi.photosprivees.MainActivity;
 import com.lpi.photosprivees.media.Media;
 
 import java.io.FileInputStream;
@@ -23,7 +22,7 @@ import java.io.OutputStream;
  */
 public class AndroidGalleryManager
 	{
-
+	private static final String TAG = "AndroidGalleryManager";
 	/***
 	 * Suppression d'un media dans la gallerie
 	 */
@@ -101,7 +100,7 @@ public class AndroidGalleryManager
 				}
 			catch (Exception e)
 				{
-				Log.e(MainActivity.TAG, e.getMessage());
+				Log.e(TAG, e.getMessage());
 				AndroidGalleryManager.deleteMedia(context, media);
 				return false;
 				}

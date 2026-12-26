@@ -1,26 +1,21 @@
 package com.lpi.photosprivees.fragments;
 
-import android.app.AlertDialog;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.os.Bundle;
-
-import androidx.annotation.NonNull;
-
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ImageButton;
 import android.widget.TextView;
+
+import androidx.annotation.NonNull;
 
 import com.lpi.photosprivees.MainActivity;
 import com.lpi.photosprivees.R;
 import com.lpi.photosprivees.customviews.ImageSource;
 import com.lpi.photosprivees.customviews.SubsamplingScaleImageView;
 import com.lpi.photosprivees.media.Media;
-import com.lpi.photosprivees.media.MediaPrive;
-import com.lpi.photosprivees.media.MediaPublique;
-import com.lpi.photosprivees.media.PublicPrive;
-import com.lpi.photosprivees.utils.AndroidGalleryManager;
-import com.lpi.photosprivees.utils.MessageBoxUtils;
+import com.lpi.photosprivees.media.ThumbnailManager;
 
 /**
  * Fragment pour afficher une image
@@ -56,15 +51,25 @@ public class ImageViewFragment extends MediaViewFragment
 	}
 
 
-
-
-
-
 	public void setMedia(@NonNull final MainActivity activity, @NonNull final Media media)
 	{
 		super.setMedia(activity, media);
 		_tvNom.setText(media.getNom());
 		//_image.setImageBitmap(media.getBitmap());
-		_image.setImage(ImageSource.bitmap(media.getBitmap()).tilingEnabled());
+		Bitmap image = ThumbnailManager.getInstance(activity).getThumbnail(media);
+
+		if (image != null)
+			_image.setImage(ImageSource.bitmap(image).tilingEnabled());
+	}
+
+	public void setMedia(@NonNull final MainActivity activity, @NonNull final Media media, @NonNull final String path)
+	{
+		super.setMedia(activity, media);
+		_tvNom.setText(media.getNom());
+		//_image.setImageBitmap(media.getBitmap());
+		Bitmap image = BitmapFactory.decodeFile(path) ;
+
+		if (image != null)
+			_image.setImage(ImageSource.bitmap(image).tilingEnabled());
 	}
 }

@@ -42,4 +42,9 @@
     <string name="voir_videos">Vidéos</string>
     <string name="infosMedia"     >Catégorie: %1$s\nChemin: %2$s\nTaille: %3$sx%4$s\nModification: %5$s</string>
     <string name="infosMediaVideo">Catégorie: %1$s\nChemin: %2$s\nTaille: %3$sx%4$s\nModification: %5$s\nLongueur: %6$s</string>
+    <string name="btn_choisir_repertoire">Choisir répertoire racine</string>
+    <string name="ui_choose_folder">c</string>
+    <string name="readme">Ceci est le répertoire de données de l\'application Mes Medias.\\nNe modifiez pas ce répertoire</string>
+    <string name="nom_repertoire_prive">MediasPrives</string>
+    <string name="readme_file">lisez moi.txt</string>
 </resources>

@@ -60,8 +60,7 @@
             android:id="@+id/textView2"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/warning_prives"
-            android:textColor="@color/accent" />
+            android:text="@string/warning_prives" />
 
         <TextView
             android:id="@+id/tvMessageTermine"

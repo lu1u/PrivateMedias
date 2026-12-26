@@ -1,28 +1,26 @@
 package com.lpi.photosprivees.media;
 
 import android.app.Activity;
-import android.app.RecoverableSecurityException;
 import android.content.Context;
 import android.content.Intent;
-import android.content.IntentSender;
-import android.net.Uri;
-import android.os.Build;
 import android.util.Log;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.annotation.RequiresApi;
 import androidx.annotation.StringRes;
 
-import com.lpi.photosprivees.activities.DialogAvertissementPrives;
-import com.lpi.photosprivees.MainActivity;
 import com.lpi.photosprivees.R;
+import com.lpi.photosprivees.activities.DialogAvertissementPrives;
+import com.lpi.photosprivees.externalstorage.ExternalStorage;
+import com.lpi.photosprivees.fichiers.FichierCrypte;
 import com.lpi.photosprivees.utils.AndroidGalleryManager;
+import com.lpi.photosprivees.utils.BackgroundTaskWithProgress;
 import com.lpi.photosprivees.utils.FileUtils;
 import com.lpi.photosprivees.utils.SuppresseurDeMedia;
 
 import java.io.File;
+import java.io.FileInputStream;
 
 /***
  * Classe de gestion des deplacement des medias du public vers le prive et vice versa
@@ -32,7 +30,8 @@ public class PublicPrive
 	private static final String TAG = "PhotosPrivees";
 	public static final String REPERTOIRE_PRIVE = "private";
 	public static final String FICHIER_NO_MEDIA = ".nomedia";
-	public static final String EXTENSION_FICHIER_INFOS = ".txt";
+	public static final String EXTENSION_FICHIER_INFOS = ".CRINF";
+	public static final String EXTENSION_FICHIER_CHIFFRE = ".CRYPM";
 	private static String _repertoireRacine;
 	private static String _cheminMediaPrive, _cheminMediaInformation; // Bug de startIntentSenderForResult ???
 	private static Media _mediaASupprimer;
@@ -73,8 +72,7 @@ public class PublicPrive
 			// Creer un fichier .nomedia pour qu'il ne soit pas inclus dans la gallerie
 			String noMedia = FileUtils.combine(_repertoireRacine, FICHIER_NO_MEDIA);
 			FileUtils.creerFichier(noMedia);
-		}
-		catch (Exception e)
+		} catch (Exception e)
 		{
 			Log.e(TAG, "initRepertoire prive " + e.getLocalizedMessage());
 		}
@@ -92,28 +90,78 @@ public class PublicPrive
 		// desinstallee
 		DialogAvertissementPrives.executeSiOk(activity, () ->
 		{
-			try
+
+			// Deplacer le media vers un fichier prive dans le repertoire Prive
+			BackgroundTaskWithProgress.execute(activity, R.layout.working_spinner, new BackgroundTaskWithProgress.Listener()
 			{
-				_cheminMediaInformation = getCheminFichierInformation(media);
-				_cheminMediaPrive = createFichierMediaPrive(media);
+				@Override public Object execute()
+				{
+					// creer la thumbnail tant que c'est facile (fichier non crypté)
+					ThumbnailManager.getInstance(activity).enregistreThumbnailDansLeCache(media, media.getThumbnail(activity)) ;
 
-				// Enregistrer les informations pour le media prive
-				media.ecritInfosDansFichier(_cheminMediaInformation, _cheminMediaPrive);
+					creerFichierInformation( media);
+					deplacerEtChiffrerFichier( media);
+					_cheminMediaInformation = getCheminFichierInformation(media);
+					_cheminMediaPrive = createFichierMediaPrive(media);
 
-				// Copier le fichier vers le stockage des privés
-				final String cheminOrigine = media.getMediaPath();
-				FileUtils.copieFichier(cheminOrigine, _cheminMediaPrive);
+					// Enregistrer les informations pour le media prive
+					//media.ecritInfosDansFichier(_cheminMediaInformation, _cheminMediaPrive);
+					return null;
+				}
 
-				// Supprimer le media de la Gallerie Android
-				supprimeMediaDeGallerie(activity, media);
-				notification(activity, R.string.media_rendu_prive);
-				listener.onOk();
-			} catch (Exception e)
-			{
-				notification(activity, R.string.media_rendu_prive_erreur);
-				Log.e(TAG, "rendPrive " + e.getLocalizedMessage());
-			}
+				@Override public void onFinished(@Nullable Object unused)
+				{
+					try
+					{
+
+						// Copier le fichier vers le stockage des privés
+//						final String cheminOrigine = media.getMediaPath();
+//						FileUtils.copieFichier(cheminOrigine, _cheminMediaPrive);
+
+						// Supprimer le media de la Gallerie Android
+						supprimeMediaDeGallerie(activity, media);
+						notification(activity, R.string.media_rendu_prive);
+						listener.onOk();
+					} catch (Exception e)
+					{
+						notification(activity, R.string.media_rendu_prive_erreur);
+						Log.e(TAG, "rendPrive " + e.getLocalizedMessage());
+					}
+				}
+			});
 		});
+	}
+
+	private void deplacerEtChiffrerFichier( @NonNull final MediaPublique media)
+	{
+		try
+		{
+			String fichier = FileUtils.changeExtension(FileUtils.getFileName(media.getMediaPath()), EXTENSION_FICHIER_CHIFFRE);
+			final String cheminOrigine = media.getMediaPath();
+			FileInputStream fi = new FileInputStream(new File(cheminOrigine));
+			FichierCrypte fMedia = ExternalStorage.getInstance().creerFichierPrive(fichier);
+			fMedia.write(fi);
+			fMedia.close();
+			fi.close();
+		} catch (Exception e)
+		{
+			e.printStackTrace();
+		}
+	}
+
+	private void creerFichierInformation(@NonNull final MediaPublique media)
+	{
+		try
+		{
+			String fichier = FileUtils.changeExtension(FileUtils.getFileName(media.getMediaPath()), EXTENSION_FICHIER_INFOS);
+			FichierCrypte fInfo = ExternalStorage.getInstance().creerFichierPrive(fichier);
+			// Debug: les informations sont stockees dans un fichier en clair
+			media.ecritInfosDansFichier(fInfo, media.getNom());
+			fInfo.close();
+		} catch (Exception e)
+		{
+			e.printStackTrace();
+		}
 	}
 
 
@@ -192,9 +240,10 @@ public class PublicPrive
 	 */
 	private String getFichierMediaPrive(MediaPrive media)
 	{
-		String fichier = FileUtils.getFileName(media.getMediaPath());
-		String repertoire = getRepertoireStockagePrive();
-		return FileUtils.combine(repertoire, fichier);
+		return ExternalStorage.getInstance().getExternalFilePath(media.getMediaPath());
+//		String fichier = FileUtils.getFileName(media.getMediaPath());
+//		String repertoire = getRepertoireStockagePrive();
+//		return FileUtils.combine(repertoire, fichier);
 	}
 
 
@@ -209,6 +258,8 @@ public class PublicPrive
 		boolean renduPublique;
 		try
 		{
+			//TODO: Decoder le media
+
 			// D'abord, essayer de remettre ce média dans son répertoire d'origine
 			renduPublique = AndroidGalleryManager.addMedia(_context, media, sourceMedia, true);
 		} catch (Exception e)
@@ -253,7 +304,7 @@ public class PublicPrive
 					AndroidGalleryManager.refreshGallery(_context, _mediaASupprimer.getMediaPath());
 				} catch (Exception e)
 				{
-					Log.e(MainActivity.TAG, e.getMessage());
+					Log.e(TAG, e.getMessage());
 				}
 				_mediaASupprimer = null;
 			}

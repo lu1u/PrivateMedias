@@ -13,16 +13,13 @@ import android.provider.MediaStore;
 import android.util.Log;
 
 import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 
-import com.lpi.photosprivees.MainActivity;
 import com.lpi.photosprivees.media.Media;
-
-import java.util.ArrayList;
 
 public class SuppresseurDeMedia
 {
+	private static final String TAG = "SuppresseurMedia";
 	public static final int RAISON_ANNULE_PAR_UTILISATEUR = 1;
 	public static final int RAISON_AUTORISATION = 2;
 	public static final int RAISON_SYSTEME = 3;
@@ -78,12 +75,12 @@ public class SuppresseurDeMedia
 				activity.startIntentSenderForResult(intentSender, IMAGE_REQUEST_CODE, intent, 0, 0, 0, null);
 			} catch (IntentSender.SendIntentException e)
 			{
-				Log.e(MainActivity.TAG, e.getLocalizedMessage());
+				Log.e(TAG, e.getLocalizedMessage());
 				listener.onCanceled(RAISON_AUTORISATION);
 			}
 		} catch (Exception e)
 		{
-			Log.e(MainActivity.TAG, e.getLocalizedMessage());
+			Log.e(TAG, e.getLocalizedMessage());
 			listener.onCanceled(RAISON_SYSTEME);
 		}
 	}
@@ -107,7 +104,7 @@ public class SuppresseurDeMedia
 				} catch (Exception e)
 				{
 					_listener.onCanceled(RAISON_SYSTEME);
-					Log.e(MainActivity.TAG, e.getMessage());
+					Log.e(TAG, e.getMessage());
 				}
 				_mediaASupprimer = null;
 				_listener.onOk();

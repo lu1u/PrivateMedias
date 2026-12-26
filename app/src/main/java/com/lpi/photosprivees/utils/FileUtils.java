@@ -6,8 +6,6 @@ import android.util.Log;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import com.lpi.photosprivees.MainActivity;
-
 import java.io.BufferedOutputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
@@ -50,7 +48,7 @@ public class FileUtils
 			buffer.flush();
 			} catch (Exception e)
 			{
-			Log.e(MainActivity.TAG, e.getMessage());
+			Log.e(TAG, e.getMessage());
 			}
 
 		return buffer.toByteArray();
@@ -324,7 +322,7 @@ public class FileUtils
 			}
 			catch ( Exception e)
 				{
-				Log.e(MainActivity.TAG, e.getMessage());
+				Log.e(TAG, e.getMessage());
 				throw e;
 				}
 		}

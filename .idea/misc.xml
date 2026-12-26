@@ -1,4 +1,3 @@
-<?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="DesignSurface">
     <option name="filePathToZoomLevelMap">
@@ -22,6 +21,7 @@
         <entry key="..\:/Donnees/lucien/Developpement/Android/PhotosPrivees/app/src/main/res/drawable/toggle_publique_off.xml" value="0.128" />
         <entry key="..\:/Donnees/lucien/Developpement/Android/PhotosPrivees/app/src/main/res/drawable/toggle_publique_on.xml" value="0.1255" />
         <entry key="..\:/Donnees/lucien/Developpement/Android/PhotosPrivees/app/src/main/res/drawable/voir_public.xml" value="0.1255" />
+        <entry key="..\:/Donnees/lucien/Developpement/Android/PhotosPrivees/app/src/main/res/layout/activity_apropos.xml" value="0.1" />
         <entry key="..\:/Donnees/lucien/Developpement/Android/PhotosPrivees/app/src/main/res/layout/activity_fullscreen.xml" value="0.32864583333333336" />
         <entry key="..\:/Donnees/lucien/Developpement/Android/PhotosPrivees/app/src/main/res/layout/activity_main.xml" value="0.2421875" />
         <entry key="..\:/Donnees/lucien/Developpement/Android/PhotosPrivees/app/src/main/res/layout/element_liste.xml" value="0.19895833333333332" />
@@ -38,7 +38,8 @@
       </map>
     </option>
   </component>
-  <component name="ProjectRootManager" version="2" languageLevel="JDK_11" default="true" project-jdk-name="Android Studio default JDK" project-jdk-type="JavaSDK">
+  <component name="ExternalStorageConfigurationManager" enabled="true" />
+  <component name="ProjectRootManager" version="2" languageLevel="JDK_21" default="true" project-jdk-name="jbr-17" project-jdk-type="JavaSDK">
     <output url="file://$PROJECT_DIR$/build/classes" />
   </component>
   <component name="ProjectType">

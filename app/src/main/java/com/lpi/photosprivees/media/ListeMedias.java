@@ -6,6 +6,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.lpi.photosprivees.R;
+import com.lpi.photosprivees.externalstorage.ExternalStorage;
 import com.lpi.photosprivees.options.OptionsAffichage;
 import com.lpi.photosprivees.securite.PasswordManager;
 import com.lpi.photosprivees.utils.BackgroundTaskWithProgress;
@@ -59,7 +60,7 @@ public class ListeMedias
 	/***
 	 * Obtient la liste des medias publiques et prives
 	 */
-	private static void getListeToutes(@NonNull final Activity activity, @NonNull final ListeMedias liste, @NonNull final OptionsAffichage optionsAffichage, @NonNull final Listener listener)
+	private static void getListeToutes(@NonNull final Activity activity,  @NonNull final ListeMedias liste, @NonNull final OptionsAffichage optionsAffichage, @NonNull final Listener listener)
 	{
 		// Demander le mot de passe si besoin
 		PasswordManager.getInstance(activity).executeIfPasswordOk(activity, R.string.ui_afficher_prives, new PasswordManager.Listener()
@@ -70,14 +71,15 @@ public class ListeMedias
 				BackgroundTaskWithProgress.execute(activity, R.layout.working_spinner, new BackgroundTaskWithProgress.Listener()
 				{
 					@Override
-					public void execute()
+					public Object execute()
 					{
 						MediaPrive.ajouteMedias(activity, liste._medias, optionsAffichage.getOptionType());
 						MediaPublique.ajouteMedias(activity, liste._medias, optionsAffichage.getOptionType());
+						return null;
 					}
 
 					@Override
-					public void onFinished()
+					public void onFinished(Object o)
 					{
 						liste.regroupe(optionsAffichage.getOptionTri());
 						listener.onListe(liste);
@@ -211,7 +213,7 @@ public class ListeMedias
 		final int year = cDate.get(Calendar.YEAR);
 		final int month = cDate.get(Calendar.MONDAY) + 1;
 		final int day = cDate.get(Calendar.DAY_OF_MONTH);
-		//Log.d(MainActivity.TAG, "dateToString "  + day + "/" + month + "/" + year);
+		//Log.d(TAG, "dateToString "  + day + "/" + month + "/" + year);
 
 		LocalDate localDate = LocalDate.of(year, month, day);
 		DateTimeFormatter dateFormatter = DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG);
@@ -227,13 +229,14 @@ public class ListeMedias
 		BackgroundTaskWithProgress.execute(activity, R.layout.working_spinner, new BackgroundTaskWithProgress.Listener()
 		{
 			@Override
-			public void execute()
+			public Object execute()
 			{
 				MediaPublique.ajouteMedias(activity, liste._medias, optionsAffichage.getOptionType());
+				return null;
 			}
 
 			@Override
-			public void onFinished()
+			public void onFinished(Object unused)
 			{
 				liste.regroupe(optionsAffichage.getOptionTri());
 				listener.onListe(liste);
@@ -244,7 +247,7 @@ public class ListeMedias
 	/***
 	 * Obtient la liste des medias prives
 	 */
-	private static void getListePrivees(@NonNull final Activity activity, @NonNull final ListeMedias liste, @NonNull final OptionsAffichage optionsAffichage, @NonNull final Listener listener)
+	private static void getListePrivees(@NonNull final Activity activity,  @NonNull final ListeMedias liste, @NonNull final OptionsAffichage optionsAffichage, @NonNull final Listener listener)
 	{
 		// Demander le mot de passe si besoin
 		PasswordManager.getInstance(activity).executeIfPasswordOk(activity, R.string.ui_afficher_prives, new PasswordManager.Listener()
@@ -255,13 +258,14 @@ public class ListeMedias
 				BackgroundTaskWithProgress.execute(activity, R.layout.working_spinner, new BackgroundTaskWithProgress.Listener()
 				{
 					@Override
-					public void execute()
+					public Object execute()
 					{
 						MediaPrive.ajouteMedias(activity, liste._medias, optionsAffichage.getOptionType());
+						return null;
 					}
 
 					@Override
-					public void onFinished()
+					public void onFinished(Object unused)
 					{
 						liste.regroupe(optionsAffichage.getOptionTri());
 						listener.onListe(liste);

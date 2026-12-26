@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">My medias</string>
     <string name="action_settings">Settings</string>
@@ -24,7 +25,7 @@
     <string name="media_rendu_publique_erreur">Cannot make this media public</string>
     <string name="supprimer_titre">Delete</string>
     <string name="supprimer">Delete %1$s?</string>
-    <string name="warning_prives">Your private medias will be stored in the private storage of this application.\n\nNo other application can access them.\n\nDon\'t forget to move them back to the public storage BEFORE uninstalling this appication, or else they will be lost forever.</string>
+    <string name="warning_prives">Your private medias will be stored on the extension card in the Documents folder. Other applications can find these files but cannot read them as they are crypted.</string>
     <string name="warning">Warning!</string>
     <string name="compris_ne_plus_afficher">Understood, do not display again</string>
     <string name="ui_accorder_permissions">This application needs Android permissions</string>
@@ -39,6 +40,11 @@
     <string name="voir_prive">Private</string>
     <string name="voir_images">Images</string>
     <string name="voir_videos">Videos</string>
-    <string name="infosMedia"     >Category: %1$s\nPath: %2$s\nSize: %3$sx%4$s\nModification: %5$s</string>
+    <string name="infosMedia">Category: %1$s\nPath: %2$s\nSize: %3$sx%4$s\nModification: %5$s</string>
     <string name="infosMediaVideo">Category: %1$s\nPath: %2$s\nSize: %3$sx%4$s\nModification: %5$s\nLength: %6$s</string>
+    <string name="btn_choisir_repertoire">Choose root folder</string>
+    <string name="ui_choose_folder">Choose the root folder where the hidden media will be stored on your extension card</string>
+    <string name="readme">This is a data folder from the My Medias application.\nDo not use or modify this folder</string>
+    <string name="nom_repertoire_prive">PrivateMedias</string>
+    <string name="readme_file">readme.txt</string>
 </resources>

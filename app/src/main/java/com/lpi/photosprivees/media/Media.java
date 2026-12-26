@@ -19,13 +19,12 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import com.lpi.photosprivees.MainActivity;
 import com.lpi.photosprivees.R;
+import com.lpi.photosprivees.fichiers.FichierExterne;
 import com.lpi.photosprivees.utils.BackgroundTask;
 
 import java.io.File;
 import java.io.FileOutputStream;
-import java.io.FileWriter;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.io.PrintStream;
@@ -47,6 +46,7 @@ public abstract class Media extends ListeItem
 	// Les clefs des attributs sont MediaStore.Files.FileColumns.*
 	protected final HashMap<String, Object> _attributs = new HashMap<>();
 	protected Bitmap _thumbnail;
+	private String TAG= "Media";
 
 	/***
 	 * Retourne une des constantes TYPE_XXXXX
@@ -75,7 +75,7 @@ public abstract class Media extends ListeItem
 			@Override
 			public Object execute()
 			{
-				return getThumbnail(context);
+				return ThumbnailManager.getInstance(context).getThumbnail(Media.this);
 			}
 
 			@Override
@@ -233,10 +233,29 @@ public abstract class Media extends ListeItem
 			out.close();
 		} catch (IOException e)
 		{
-			Log.e(MainActivity.TAG, e.getLocalizedMessage());
+			Log.e(TAG, e.getLocalizedMessage());
 		}
 	}
 
+
+	/***
+	 * Ecrit toutes les information dans un fichier
+	 */
+	public void ecritInfosDansFichier(@NonNull final FichierExterne fe, @NonNull final String fichierMedia)
+	{
+		try
+		{
+			StringBuilder sb = new StringBuilder();
+			for (String key : _attributs.keySet())
+				sb.append(key + SEPARATEUR_VALEURS + _attributs.get(key) + "\n") ;
+
+			sb.append(KEY_URI_MEDIA + SEPARATEUR_VALEURS + fichierMedia + "\n");
+			fe.write( sb.toString());
+		} catch (Exception e)
+		{
+			Log.e(TAG, e.getLocalizedMessage());
+		}
+	}
 	public boolean isPhoto()
 	{
 		return getType() == MediaStore.Files.FileColumns.MEDIA_TYPE_IMAGE;
@@ -268,7 +287,7 @@ public abstract class Media extends ListeItem
 			return formateLongueur(timeInMillisSec);
 		} catch (Exception e)
 		{
-			Log.e(MainActivity.TAG, e.getMessage());
+			Log.e(TAG, e.getMessage());
 			return "";
 		}
 	}
@@ -319,7 +338,7 @@ public abstract class Media extends ListeItem
 	/***
 	 * Retrouve la thumbnail d'une photo
 	 */
-	private void getThumbnailPhoto()
+	protected void getThumbnailPhoto()
 	{
 		// Tenter a partir du nom de fichier
 		try
@@ -330,9 +349,9 @@ public abstract class Media extends ListeItem
 		} catch (Exception ex)
 		{
 			_thumbnail = null;
-			Log.e(MainActivity.TAG, ex.getLocalizedMessage());
-			Log.e(MainActivity.TAG, "Media path: " + getMediaPath());
-			//	Log.e(MainActivity.TAG, "Uri: " + contentUri.getPath());
+			Log.e(TAG, ex.getLocalizedMessage());
+			Log.e(TAG, "Media path: " + getMediaPath());
+			//	Log.e(TAG, "Uri: " + contentUri.getPath());
 		}
 	}
 
@@ -340,7 +359,7 @@ public abstract class Media extends ListeItem
 	 * Retrouve la thumbnail d'une video
 	 */
 	@SuppressLint("NewApi")
-	private void getThumbnailVideo()
+	protected void getThumbnailVideo()
 	{
 		File file = new File(getMediaPath());
 		try
@@ -349,8 +368,8 @@ public abstract class Media extends ListeItem
 		} catch (Exception e)
 		{
 			_thumbnail = null;
-			Log.e(MainActivity.TAG, "Erreur getThumbnailVideo " + getMediaPath());
-			Log.e(MainActivity.TAG, e.getLocalizedMessage());
+			Log.e(TAG, "Erreur getThumbnailVideo " + getMediaPath());
+			Log.e(TAG, e.getLocalizedMessage());
 		}
 	}
 

@@ -1,15 +1,20 @@
 package com.lpi.photosprivees.media;
 
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.media.ThumbnailUtils;
 import android.util.Log;
 import android.view.View;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import com.lpi.photosprivees.MainActivity;
 import com.lpi.photosprivees.R;
+import com.lpi.photosprivees.externalstorage.ExternalStorage;
+import com.lpi.photosprivees.fichiers.FichierExterne;
 import com.lpi.photosprivees.options.OptionsAffichage;
 import com.lpi.photosprivees.utils.FileUtils;
 
@@ -24,6 +29,7 @@ import java.util.ArrayList;
 public class MediaPrive extends Media
 {
 	private String _fichierInformation;
+	private final static String TAG = "MediaPrive";
 
 	/***
 	 * Lit un media privé
@@ -49,18 +55,59 @@ public class MediaPrive extends Media
 			in.close();
 		} catch (Exception e)
 		{
-			Log.e(MainActivity.TAG, e.getMessage());
+			Log.e(TAG, e.getMessage());
 		}
+	}
+
+
+
+	/***
+	 * Retrouve la thumbnail d'une photo
+	 */
+	@Override
+	protected void getThumbnailPhoto()
+	{
+		if (_thumbnail!=null)
+			return;
+		// Tenter a partir du nom de fichier
+		try
+		{
+			FichierExterne fi = ExternalStorage.getInstance().getFichier(getMediaPath());
+			byte[] bytes = fi.read();
+			Bitmap bitmap = BitmapFactory.decodeByteArray(bytes, 0, bytes.length);
+			//Bitmap bitmap = BitmapFactory.decodeFile(getMediaPath());
+			_thumbnail = ThumbnailUtils.extractThumbnail(bitmap, SIZE.getWidth(), SIZE.getHeight());
+			//_thumbnail = ThumbnailUtils.createImageThumbnail(new File(getMediaPath()), SIZE, null);
+		} catch (Exception ex)
+		{
+			_thumbnail = null;
+			Log.e(TAG, ex.getLocalizedMessage());
+			Log.e(TAG, "Media path: " + getMediaPath());
+			//	Log.e(TAG, "Uri: " + contentUri.getPath());
+		}
+	}
+
+	/***
+	 * Retrouve la thumbnail d'une video
+	 */
+	@Override
+	@SuppressLint("NewApi")
+	protected void getThumbnailVideo()
+	{
+		if (_thumbnail!=null)
+			return;
+		// TODO: extraire la thumbnail d'une video chiffree: peut être l'extraire AVANT de la chiffrer
+		super.getThumbnailVideo();
 	}
 
 	/***
 	 * Ajoute les medias privés qui sont stockés dans le repertoire des medias prives
 	 */
-	public static void ajouteMedias(@Nullable final Activity context, @NonNull ArrayList<ListeItem> medias, int optionType)
+	public static void ajouteMedias(@Nullable final Activity context,   @NonNull ArrayList<ListeItem> medias, int optionType)
 	{
 		try
 		{
-			File directory = new File(PublicPrive.getInstance(context).getRepertoireStockagePrive());
+			File directory = ExternalStorage.getInstance().getDirectory(); //new File(PublicPrive.getInstance(context).getRepertoireStockagePrive());
 			File[] fichiers = directory.listFiles(file ->
 			{
 				String extension = "." + FileUtils.getExtension(file.getName());
@@ -89,7 +136,7 @@ public class MediaPrive extends Media
 			}
 		} catch (Exception e)
 		{
-			Log.e(MainActivity.TAG, e.getMessage());
+			Log.e(TAG, e.getMessage());
 		}
 	}
 

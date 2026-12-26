@@ -62,7 +62,16 @@ public class VideoViewFragment extends MediaViewFragment
 		_mediaController.setEnabled(true);
 		_mediaController.show();
 	}
+	public void setMedia(@NonNull final MainActivity activity, @NonNull final Media media, @NonNull final String path)
+	{
+		super.setMedia(activity, media);
+		_tvNom.setText(media.getNom());
+		_videoView.setVideoURI(Uri.parse(path));
+		_videoView.start();
 
+		_mediaController.setEnabled(true);
+		_mediaController.show();
+	}
 	public void stop()
 	{
 		_videoView.stopPlayback();

@@ -18,6 +18,7 @@
             app:popupTheme="@style/Theme.PhotosPrivees.PopupOverlay" />
     </com.google.android.material.appbar.AppBarLayout>
 -->
+
     <FrameLayout
         android:id="@+id/layoutFragmentContainer"
         android:layout_width="match_parent"

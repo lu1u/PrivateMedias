@@ -31,12 +31,12 @@ public class BackgroundTaskWithProgress
 				dialogBuilder.setView(dialogView);dialogBuilder.show();
 			});
 
-			listener.execute();
+			Object res = listener.execute();
 			mainHandler.post(() ->
 			{
 				if (dialogBuilder.isShowing())
 					dialogBuilder.dismiss();
-				listener.onFinished();
+				listener.onFinished(res);
 			});
 		});
 
@@ -71,7 +71,7 @@ public class BackgroundTaskWithProgress
 
 	public interface Listener
 	{
-		void execute();         // Tache a effectuer en arriere plan
-		void onFinished();      // Tache terminee
+		Object execute();         // Tache a effectuer en arriere plan
+		void onFinished(Object result);      // Tache terminee
 	}
 }

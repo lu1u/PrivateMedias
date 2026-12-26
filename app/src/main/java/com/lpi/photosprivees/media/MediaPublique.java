@@ -55,20 +55,20 @@ public class MediaPublique extends Media
 			{
 				case Cursor.FIELD_TYPE_INTEGER:
 					_attributs.put(cursor.getColumnName(i), new Long(cursor.getLong(i)));
-					//Log.d(MainActivity.TAG, cursor.getType(i) + "," + cursor.getColumnName(i) + "=" + cursor.getLong(i));
+					//Log.d(TAG, cursor.getType(i) + "," + cursor.getColumnName(i) + "=" + cursor.getLong(i));
 					break;
 				case Cursor.FIELD_TYPE_STRING:
 					_attributs.put(cursor.getColumnName(i), cursor.getString(i));
-					//Log.d(MainActivity.TAG, cursor.getType(i) + "," + cursor.getColumnName(i) + "=" + cursor.getString(i));
+					//Log.d(TAG, cursor.getType(i) + "," + cursor.getColumnName(i) + "=" + cursor.getString(i));
 					break;
 				case Cursor.FIELD_TYPE_FLOAT:
 					_attributs.put(cursor.getColumnName(i), new Float(cursor.getFloat(i)));
-					//Log.d(MainActivity.TAG, cursor.getType(i) + "," + cursor.getColumnName(i) + "=" + cursor.getFloat(i));
+					//Log.d(TAG, cursor.getType(i) + "," + cursor.getColumnName(i) + "=" + cursor.getFloat(i));
 					break;
 				case Cursor.FIELD_TYPE_BLOB:
 				case Cursor.FIELD_TYPE_NULL:
 				default:
-					//Log.w(MainActivity.TAG, "Ignored column type " + cursor.getType(i) + "," + cursor.getColumnName(i));
+					//Log.w(TAG, "Ignored column type " + cursor.getType(i) + "," + cursor.getColumnName(i));
 			}
 		}
 	}

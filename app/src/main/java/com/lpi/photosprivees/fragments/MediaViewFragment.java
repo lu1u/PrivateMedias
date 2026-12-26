@@ -7,13 +7,14 @@ import android.widget.ImageButton;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
+
 import com.lpi.photosprivees.MainActivity;
 import com.lpi.photosprivees.R;
 import com.lpi.photosprivees.media.Media;
 import com.lpi.photosprivees.media.MediaPrive;
 import com.lpi.photosprivees.media.MediaPublique;
 import com.lpi.photosprivees.media.PublicPrive;
-import com.lpi.photosprivees.utils.AndroidGalleryManager;
 import com.lpi.photosprivees.utils.MessageBoxUtils;
 import com.lpi.photosprivees.utils.SuppresseurDeMedia;
 
@@ -23,8 +24,9 @@ public abstract class MediaViewFragment extends  MesFragments
 	protected MainActivity _mainActivity;
 	protected ImageButton _ibInfos, _ibRendrePrive, _ibRendrePublique, _ibSupprimer;
 
-	protected void initView(View v)
+	protected void initView(View v )
 	{
+
 		_ibInfos = v.findViewById(R.id.ibInfos);
 		_ibRendrePrive = v.findViewById(R.id.ibRendrePrive);
 		_ibRendrePublique = v.findViewById(R.id.ibRendrePublique);
@@ -134,6 +136,8 @@ public abstract class MediaViewFragment extends  MesFragments
 			_ibRendrePrive.setVisibility(View.VISIBLE);
 		}
 	}
+
+
 
 	/***
 	 * Affiche les informations du media dans une fenetre flottante
